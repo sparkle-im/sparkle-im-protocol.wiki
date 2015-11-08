@@ -2,7 +2,7 @@
     GET /v0/keys/:id
 The client requests public key for given hash.
 
-1. `id` is base64 encoded string of sha256sum of the public key.
+1. `id` is sha256sum of the public key in hexadecimal string.
 
 **Returns**
 
