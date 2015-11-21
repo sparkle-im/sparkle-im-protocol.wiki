@@ -35,7 +35,7 @@ The client upload new public key to server. Currently only RSA-4096 supported, u
     "sha256sum" : "{hexadecimal_string_of_sha256sum}"
 }
 ```
-## Registering new shared secret
+## Registering new shared secret(s)
 ```
 POST /v0/secrets/{sender_id}
 Authorization: Basic {signed_sha256sum}
