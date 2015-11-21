@@ -8,9 +8,8 @@ The client requests public key for given hash.
 
 **Returns**
 
-1. `400` badly formatted sha256sum.
-2. `404` unknown/unregistered public key.
-3. `200` request succeeded. The structure below is returned.
+1. `404` unknown/unregistered public key.
+2. `200` request succeeded. The structure below is returned.
 ```
 {
     "key" : "{base64_encoded_public_key}"
@@ -56,5 +55,21 @@ The client upload new shared secret to server, it should be encrypted by receive
 **Returns**
 
 1. `200` request succeeded.
-1. `401` invalid authentication credentials.
-1. `415` badly formatted JSON.
+2. `401` invalid authentication credentials.
+3. `415` badly formatted JSON.
+
+## Getting shared secret
+```
+GET /v0/secrets/{sender_id}/{receiver_id}
+```
+Getting shared secret from server, both id is in hexadecimal string.
+
+**Returns**
+
+1. `404` unknown/unregistered shared secret.
+2. `200` request succeeded. The structure below is returned.
+```
+{
+    "secret" : "{encrypted_secret_in_hexadecimal_string}"
+}
+```
