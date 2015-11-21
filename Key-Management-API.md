@@ -13,9 +13,14 @@ The client requests public key for given hash.
 3. `404` unknown/unregistered public key.
 
 ## Registering new public key
-    POST /v0/keys/
-The client upload new public key to server, base64 encoded public key should be included in request body. Currently only RSA-4096 supported, use a CSPRNG for key generation.
- 
+```
+POST /v0/keys/
+{
+    "key" : "{base64_encoded_public_key}"
+}
+```
+The client upload new public key to server. Currently only RSA-4096 supported, use a CSPRNG for key generation.
+
 **Returns**
 
 1. `200` request succeeded, with hexadecimal string of sha256sum for public key uploaded in response body.
@@ -23,7 +28,9 @@ The client upload new public key to server, base64 encoded public key should be 
 3. `409` uploaded public key already exist on this server.
 
 ## Registering new shared secret
-    POST /v0/keys/
+```
+POST /v0/secrets/
+```
 The client upload new shared secret to server, it should be encrypted by receiver's public key.
  
 **Returns**
