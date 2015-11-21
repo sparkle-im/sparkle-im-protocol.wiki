@@ -1,6 +1,6 @@
 ## Requesting a public key by its sha256sum
 ```
-GET /v0/keys/:id
+GET /v0/keys/{id}
 ```
 The client requests public key for given hash.
 
@@ -38,11 +38,23 @@ The client upload new public key to server. Currently only RSA-4096 supported, u
 ```
 ## Registering new shared secret
 ```
-POST /v0/secrets/
+POST /v0/secrets/{sender_id}
+Authorization: Basic {signed_sha256sum}
+{
+    secrets: [
+        {
+           receiver_id: {receiver_id},
+           secret: {secret_encrypted_with_receiver_public_key}
+        },
+        ...
+    ]
+    timestamp: {current_unix_time}
+}
 ```
 The client upload new shared secret to server, it should be encrypted by receiver's public key.
  
 **Returns**
 
 1. `200` request succeeded.
-2. `400` badly formatted request.
+1. `401` invalid authentication credentials.
+1. `415` badly formatted JSON.
