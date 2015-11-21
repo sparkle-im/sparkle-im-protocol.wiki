@@ -8,9 +8,9 @@ The client requests public key for given hash.
 
 **Returns**
 
-1. `200` request succeeded, with base64 encoded responding public key in response body.
-2. `400` badly formatted sha256sum.
-3. `404` unknown/unregistered public key.
+1. `400` badly formatted sha256sum.
+2. `404` unknown/unregistered public key.
+3. `200` request succeeded. The structure below is returned.
 ```
 {
     "key" : "{base64_encoded_public_key}"
@@ -28,9 +28,9 @@ The client upload new public key to server. Currently only RSA-4096 supported, u
 
 **Returns**
 
-1. `200` request succeeded, with hexadecimal string of sha256sum for public key uploaded in response body.
-2. `400` badly formatted public key.
-3. `409` uploaded public key already exist on this server.
+1. `400` badly formatted public key.
+2. `409` uploaded public key already exist on this server.
+3. `200` request succeeded. The structure below is returned.
 ```
 {
     "sha256sum" : "{hexadecimal_string_of_sha256sum}"
