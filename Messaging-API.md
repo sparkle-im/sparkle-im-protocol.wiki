@@ -1,8 +1,8 @@
 ## Getting new messages
 ```
-GET /v0/messages/{sender_id}/{receiver_id}
+GET /v0/messages/{receiver_id}
 ```
-Getting new messages from server, both id is in hexadecimal string.
+Getting new messages from server, receiver_id is in hexadecimal string.
 
 **Returns**
 
