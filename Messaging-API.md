@@ -23,3 +23,25 @@ Getting new messages from server, receiver_id is in hexadecimal string.
     ]
 }
 ```
+
+## Sending new messages
+```
+POST /v0/messages/{receiver_id}
+```
+Send new messages to server, receiver_id is in hexadecimal string.
+1. `receiver_id` is receiver's id in hexstring.
+
+**Returns**
+
+1. `404` unknown/unregistered clients.
+2. `200` request succeeded. The structure below is returned.
+```
+{
+    "messages" : [
+        {
+            "data": {encrypted_binary_message_blob_in_base64}
+        },
+        ...
+    ]
+}
+```
