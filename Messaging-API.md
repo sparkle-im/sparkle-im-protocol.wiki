@@ -6,6 +6,7 @@ Getting new messages from server, receiver_id is in hexadecimal string.
 1. `receiver_id` is receiver's id in hexstring.
 2. `since_id` (optional) returns results with an ID greater than since_id.
 3. `max_id` (optional) returns results with an ID less than max_id.
+
 **Returns**
 
 1. `404` unknown/unregistered clients.
