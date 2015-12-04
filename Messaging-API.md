@@ -1,9 +1,11 @@
 ## Getting new messages
 ```
-GET /v0/messages/{receiver_id}
+GET /v0/messages/{receiver_id}?since_id={since_id}&max_id={max_id}
 ```
 Getting new messages from server, receiver_id is in hexadecimal string.
-
+1. `receiver_id` is receiver's id in hexstring.
+2. `since_id` (optional) returns results with an ID greater than since_id.
+3. `max_id` (optional) returns results with an ID less than max_id.
 **Returns**
 
 1. `404` unknown/unregistered clients.
@@ -14,10 +16,6 @@ Getting new messages from server, receiver_id is in hexadecimal string.
         {
             "id": {message_id},
             "timestamp": {message_timestamp},
-            "sender_id": {sender_id},
-            "receiver_id": {receiver_id},
-            "sha256sum": {sha256sum_of_blob},
-            "signature": {sha256sum_signed_by_sender},
             "data": {encrypted_binary_message_blob_in_base64}
         },
         ...
