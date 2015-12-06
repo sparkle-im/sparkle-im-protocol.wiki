@@ -1,4 +1,3 @@
-```
 ## Registering new push service
 ```
 POST /v0/push/{receiver_id}
