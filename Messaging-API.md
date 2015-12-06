@@ -39,11 +39,11 @@ Send new messages to server, receiver_id is in hexadecimal string. Server will g
 1. `404` unknown/unregistered clients.
 2. `200` request succeeded. The structure below is returned.
 ```
+Authorization: Basic {signed_sha256sum}
 {
     "sender_id": {sender_id},
     "messages" : [
         {
-
             "data": {encrypted_binary_message_blob_in_base64}
         },
         ...
