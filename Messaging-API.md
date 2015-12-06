@@ -18,6 +18,7 @@ Getting new messages from server, receiver_id is in hexadecimal string.
         {
             "id": {message_id},
             "timestamp": {message_timestamp},
+            "sender_id": {sender_id}
             "data": {encrypted_binary_message_blob_in_base64}
         },
         ...
@@ -39,8 +40,10 @@ Send new messages to server, receiver_id is in hexadecimal string. Server will g
 2. `200` request succeeded. The structure below is returned.
 ```
 {
+    "sender_id": {sender_id},
     "messages" : [
         {
+
             "data": {encrypted_binary_message_blob_in_base64}
         },
         ...
