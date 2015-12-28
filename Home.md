@@ -1,3 +1,7 @@
+TODO: Redesign a simplified API with Curve25519
+===============================================
+
+
 For detailed REST API, check [Key Management API](https://github.com/sparkle-im/sparkle-im-protocol/wiki/Key-Management-API), [Messaging API](https://github.com/sparkle-im/sparkle-im-protocol/wiki/Messaging-API) and [Push Service Registration API](https://github.com/sparkle-im/sparkle-im-protocol/wiki/Push-Service-Registration-API)
 
 Typical workflow for a client.
