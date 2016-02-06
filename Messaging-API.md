@@ -33,9 +33,7 @@ Authorization: Basic {signed_sha256sum}
 {
     "sender_id": {sender_id},
     "messages" : [
-        {
-            "data": {encrypted_binary_message_blob_in_base64}
-        },
+        {encrypted_binary_message_blob_in_base64},
         ...
     ]
 }
