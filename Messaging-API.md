@@ -40,7 +40,7 @@ Authorization: Basic {signed_sha256sum}
     ]
 }
 ```
-Send new messages to server, receiver_id is in hexadecimal string. Server will generate message id and attach current timestamp to id.
+Send new messages to server, receiver_id is in hexadecimal string. Server will generate message id and attach current timestamp to message.
 
 1. `receiver_id` is receiver's id in hexstring.
 
