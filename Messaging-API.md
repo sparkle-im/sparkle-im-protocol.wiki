@@ -5,8 +5,8 @@ GET /v0/messages/{receiver_id}?since_id={since_id}&max_id={max_id}
 Getting new messages from server, receiver_id is in hexadecimal string.
 
 1. `receiver_id` is receiver's id in hexstring.
-2. `since_id` (optional) returns results with an ID greater than since_id.
-3. `max_id` (optional) returns results with an ID less than max_id.
+2. `since_id` (optional) returns results with an ID greater than `since_id`.
+3. `count` (optional) returns n results, while n less then or equal `count`.
 
 **Returns**
 
