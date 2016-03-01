@@ -1,6 +1,6 @@
 ## Requesting a public key by its sha256sum
 ```
-GET /v0/keys/{id}
+GET /v1/keys/{id}
 ```
 The client requests public key for given hash.
 
@@ -18,52 +18,20 @@ The client requests public key for given hash.
 
 ## Registering new public key
 ```
-POST /v0/keys/
+POST /v1/keys/
 {
     "key" : "{base64_encoded_public_key}"
 }
 ```
 The client upload new public key to server. Currently only RSA-4096 supported, use a CSPRNG for key generation.
+Upload same public key multiple times will not change the result of request.
 
 **Returns**
 
 1. `400` badly formatted public key.
-2. `409` uploaded public key already exist on this server.
-3. `200` request succeeded. The structure below is returned.
-```
-{
-    "sha256sum" : "{hexadecimal_string_of_sha256sum}"
-}
-```
-## Registering new shared secret
-```
-POST /v0/secrets/{sender_id}/{receiver_id}
-Authorization: Basic {signed_sha256sum}
-{
-    "secret" : "{encrypted_secret_in_hexadecimal_string}",
-    "timestamp": {current_unix_time}
-}
-```
-The client upload new shared secret to server, it should be encrypted by receiver's public key.
- 
-**Returns**
-
-1. `200` request succeeded.
-2. `401` invalid authentication credentials.
-3. `415` badly formatted JSON.
-
-## Getting shared secret
-```
-GET /v0/secrets/{sender_id}/{receiver_id}
-```
-Getting shared secret from server, both id is in hexadecimal string.
-
-**Returns**
-
-1. `404` unknown/unregistered shared secret.
 2. `200` request succeeded. The structure below is returned.
 ```
 {
-    "secret" : "{encrypted_secret_in_hexadecimal_string}"
+    "sha256sum" : "{hexadecimal_string_of_sha256sum}"
 }
 ```
