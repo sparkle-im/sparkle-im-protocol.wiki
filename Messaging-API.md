@@ -1,3 +1,4 @@
+# TODO: use [Hashcash](https://en.wikipedia.org/wiki/Hashcash#Advantages_and_disadvantages) or other PoW system for anti-spam, sender info should be secret too! Specify message format for V1 protocol.
 ## Getting new messages
 ```
 GET /v0/messages/{receiver_id}?since_id={since_id}&max_id={max_id}
