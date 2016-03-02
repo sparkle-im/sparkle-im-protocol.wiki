@@ -7,7 +7,7 @@
 6. Send `CM`, `EK`, `EIV`, `ESIG`, `ESID`.
 
 ## Message Decryption Process
-1. Receiver decrypt `EK`, `EIV`, `ESIG`, `ESID` with it's private key. `K(AES) = RSADecrypt(ReceiverPrivate, EK),... etc.` to get K(AES)`, `SID`, `IV` and `SIG`.
+1. Receiver decrypt `EK`, `EIV`, `ESIG`, `ESID` with it's private key. `K(AES) = RSADecrypt(ReceiverPrivate, EK),... etc.` to get `K(AES)`, `SID`, `IV` and `SIG`.
 2. Receiver use `SID` in request to get sender's public key from server, if fail, go to step 4.
 3. Compute hash `HASH = SHA256(CM), DSIG = RSADecrypt(SenderPublic, SIG)`, compare `DSIG`, `HASH`, if checksums match, mark message as verified.
 4. Decrypt message: `M = AESDecrypt(K(AES), IV, CM)`. User should be informed if message is not verified.
