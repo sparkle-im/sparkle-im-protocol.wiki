@@ -27,7 +27,7 @@ Getting new messages from server, receiver_id is in hexadecimal string.
 
 ## Sending new messages
 ```
-POST /v0/messages/{receiver_id}
+POST /v1/messages/{receiver_id}
 {
     "messages" : [
         {encrypted_binary_message_blob_in_base64},
