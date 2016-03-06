@@ -1,7 +1,6 @@
-# TODO: use [Hashcash](https://en.wikipedia.org/wiki/Hashcash#Advantages_and_disadvantages) or other PoW system for anti-spam, sender info should be secret too! Specify message format for V1 protocol.
 ## Getting new messages
 ```
-GET /v0/messages/{receiver_id}?since={since}&count={count}
+GET /v1/messages/{receiver_id}?since={since}&count={count}
 ```
 Getting new messages from server, receiver_id is in hexadecimal string.
 
@@ -19,7 +18,6 @@ Getting new messages from server, receiver_id is in hexadecimal string.
         {
             "id": {message_id},
             "timestamp": {message_timestamp},
-            "sender_id": {sender_id}
             "data": {encrypted_binary_message_blob_in_base64}
         },
         ...
@@ -30,9 +28,7 @@ Getting new messages from server, receiver_id is in hexadecimal string.
 ## Sending new messages
 ```
 POST /v0/messages/{receiver_id}
-Authorization: Basic {signed_sha256sum}
 {
-    "sender_id": {sender_id},
     "messages" : [
         {encrypted_binary_message_blob_in_base64},
         ...
@@ -40,8 +36,6 @@ Authorization: Basic {signed_sha256sum}
 }
 ```
 Send new messages to server, receiver_id is in hexadecimal string. Server will generate message id and attach current timestamp to message.
-
-1. `receiver_id` is receiver's id in hexstring.
 
 **Returns**
 
