@@ -35,9 +35,10 @@ POST /v1/messages/{receiver_id}
     ]
 }
 ```
-Send new messages to server, receiver_id is in hexadecimal string. Server will generate message id and attach current timestamp to message.
+Send new messages to server, `receiver_id` is in hexadecimal string. Server will generate message id and attach current timestamp to message.
 
 **Returns**
 
 1. `404` unknown/unregistered clients.
+2. `400` badly formatted message.
 2. `200` request succeeded.
