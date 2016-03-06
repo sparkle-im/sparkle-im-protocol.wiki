@@ -1,1 +1,1 @@
-[Imgur](http://i.imgur.com/66WPQeU.png)
+![Message Format(Should be encoded in base64)](https://i.imgur.com/66WPQeU.png)
