@@ -18,7 +18,7 @@ Getting new messages from server, receiver_id is in hexadecimal string.
         {
             "id": {message_id},
             "timestamp": {message_timestamp},
-            "data": {encrypted_binary_message_blob_in_base64}
+            "message": {encrypted_binary_message_blob_in_base64}
         },
         ...
     ]
