@@ -1,6 +1,6 @@
 ## Registering new push service
 ```
-POST /v0/push/{id}
+POST /v1/push/{id}
 Authorization: Basic {signed_sha256sum}
 {
   service_type: "{service_type}",
